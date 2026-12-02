@@ -1,0 +1,12 @@
+# Thêm thành phố mới: sao chép file này, đổi các giá trị, mở pull request.
+slug: wuzhen
+name_vi: Ô Trấn
+name_zh: 乌镇
+name_en: Wuzhen
+region: shanghai-region
+region_name_vi: Thượng Hải & phụ cận
+# min_lon, min_lat, max_lon, max_lat (WGS-84)
+# Đông Trát + Tây Trát và quanh thị trấn (Tongxiang, Jiaxing).
+bbox: [120.45, 30.72, 120.52, 30.78]
+has_metro: false
+min_places: 10  # thị trấn sông nước: OSM thường ít điểm hơn thành phố lớn
