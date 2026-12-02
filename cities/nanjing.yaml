@@ -1,0 +1,22 @@
+# Thêm thành phố mới: sao chép file này, đổi các giá trị, mở pull request.
+slug: nanjing
+name_vi: Nam Kinh
+name_zh: 南京
+name_en: Nanjing
+region: shanghai-region
+region_name_vi: Thượng Hải & phụ cận
+# min_lon, min_lat, max_lon, max_lat (WGS-84)
+# Nội thành + Giang Ninh / Phố Khẩu / Thê Hà (phủ mạng metro chính).
+bbox: [118.55, 31.80, 119.10, 32.30]
+has_metro: true
+min_places: 200
+# Mạng Nam Kinh ~270 ga; bản cắt theo bbox vẫn phải đủ dày.
+min_metro_stations: 150
+# Giá vé theo quãng đường (từ 31/03/2019): 2 tệ ≤4 km; rồi +1 tệ sau mỗi 5,5,7,7,9,11,13 km; trên 61 km cứ 15 km +1 tệ.
+metro_fare:
+  base_yuan: 2
+  base_km: 4
+  steps_km: [5, 5, 7, 7, 9, 11, 13]
+  then_every_km: 15
+  effective: "2019-03-31"
+  source: "https://fgw.nanjing.gov.cn/njsfzhggwyh/202601/P020260107586054627681.pdf"
