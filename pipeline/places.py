@@ -18,16 +18,17 @@ from .hanviet import fold, to_hanviet
 Kind = Literal["eat", "see", "stay", "transit", "shop", "service"]
 
 EAT_AMENITY = {"restaurant", "cafe", "fast_food", "food_court", "bar", "pub", "ice_cream"}
-SEE_TOURISM = {"attraction", "museum", "viewpoint", "gallery", "zoo", "theme_park", "artwork"}
+SEE_TOURISM = {"attraction", "museum", "viewpoint", "gallery", "zoo", "theme_park", "artwork", "aquarium"}
+SEE_AMENITY = {"cinema", "theatre"}
 SEE_LEISURE = {"park", "garden"}
 STAY_TOURISM = {"hotel", "hostel", "guest_house", "motel", "apartment"}
 TRANSIT_RAILWAY = {"station", "halt"}
 TRANSIT_AMENITY = {"bus_station", "ferry_terminal"}
 TRANSIT_AEROWAY = {"aerodrome", "terminal"}
-SHOP_SHOP = {"mall", "department_store", "supermarket", "convenience"}
-SERVICE_AMENITY = {"hospital", "clinic", "pharmacy", "toilets", "atm", "bank", "police"}
+SHOP_SHOP = {"mall", "department_store", "supermarket", "convenience", "books", "mobile_phone", "massage"}
+SERVICE_AMENITY = {"hospital", "clinic", "pharmacy", "toilets", "atm", "bank", "police", "bureau_de_change"}
 # Tên mặc định khi đối tượng không có tên (nhà vệ sinh, ATM rất hay không đặt tên trên OSM).
-DEFAULT_NAMES = {"toilets": "公共厕所", "atm": "ATM"}
+DEFAULT_NAMES = {"toilets": "公共厕所", "atm": "ATM", "bureau_de_change": "外币兑换"}
 ADDRESS_KEYS = ("addr:city", "addr:district", "addr:street", "addr:housenumber")
 
 SCHEMA_VERSION = "2"  # 2: thêm cột hanviet
@@ -62,6 +63,8 @@ def classify(tags: dict[str, str]) -> Kind | None:
         return "shop"
     if amenity in SERVICE_AMENITY:
         return "service"
+    if amenity in SEE_AMENITY:
+        return "see"
     tourism = tags.get("tourism")
     if tourism in STAY_TOURISM:
         return "stay"

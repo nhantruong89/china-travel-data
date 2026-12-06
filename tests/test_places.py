@@ -138,3 +138,14 @@ def test_famous_lakes_and_scenic_areas_are_places():
     # Ao hồ vô danh / không nổi tiếng (không có wikidata) thì bỏ, để gói nhẹ.
     assert classify({"natural": "water", "name": "小池塘"}) is None
     assert classify({"boundary": "protected_area", "name": "某保护区"}) is None
+
+
+def test_more_everyday_categories():
+    # Rạp chiếu phim / nhà hát, hiệu sách, cửa hàng điện thoại (mua SIM), massage, đổi tiền, thuỷ cung.
+    assert classify({"amenity": "cinema", "name": "影城"}) == "see"
+    assert classify({"amenity": "theatre", "name": "大剧院"}) == "see"
+    assert classify({"tourism": "aquarium", "name": "海洋水族馆"}) == "see"
+    assert classify({"shop": "books", "name": "书店"}) == "shop"
+    assert classify({"shop": "mobile_phone", "name": "中国移动"}) == "shop"
+    assert classify({"shop": "massage", "name": "足浴"}) == "shop"
+    assert classify({"amenity": "bureau_de_change"}) == "service"
