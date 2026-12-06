@@ -70,6 +70,11 @@ def classify(tags: dict[str, str]) -> Kind | None:
     # Chùa, đạo quán, nhà thờ: nhiều nơi nổi tiếng (寒山寺, 净慈寺, 玄妙观) chỉ có thẻ này.
     if amenity == "place_of_worship":
         return "see"
+    # Hồ / khu thắng cảnh nổi tiếng (西湖, 玄武湖, 金鸡湖, 西湖风景名胜区): chỉ là mặt nước hay ranh giới trong OSM.
+    # Chỉ lấy nơi có wikidata để không kéo cả nghìn ao hồ vô danh vào gói.
+    if "wikidata" in tags and (tags.get("natural") == "water" or tags.get("boundary") == "protected_area"
+                               or tags.get("leisure") == "nature_reserve"):
+        return "see"
     # Phố đi bộ / đê đi bộ (平江路, 白堤). Mỗi tên giữ một đoạn — xem dedupe_streets.
     if tags.get("highway") == "pedestrian":
         return "see"

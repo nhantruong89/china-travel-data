@@ -127,3 +127,14 @@ def test_named_pedestrian_streets_are_sights_once_per_name():
     c = Place("n3", "see", "平江路", None, "", 31.31, 120.63, None, '{"tourism": "attraction"}')
     d = Place("w4", "see", "白堤", None, "", 30.26, 120.15, None, '{"highway": "pedestrian"}')
     assert [p.osm_id for p in dedupe_streets([a, b, c, d])] == ["w1", "n3", "w4"]
+
+
+def test_famous_lakes_and_scenic_areas_are_places():
+    # 西湖 chỉ là mặt nước (natural=water) trong OSM: trước đây không vào gói nên gõ "Tây Hồ" không ra chính hồ.
+    lake = {"natural": "water", "water": "lake", "name": "西湖", "wikidata": "Q19719"}
+    assert classify(lake) == "see"
+    scenic = {"boundary": "protected_area", "name": "西湖风景名胜区", "wikidata": "Q1074"}
+    assert classify(scenic) == "see"
+    # Ao hồ vô danh / không nổi tiếng (không có wikidata) thì bỏ, để gói nhẹ.
+    assert classify({"natural": "water", "name": "小池塘"}) is None
+    assert classify({"boundary": "protected_area", "name": "某保护区"}) is None
